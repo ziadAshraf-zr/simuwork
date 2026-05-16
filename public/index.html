@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SimuWork — اكتشف مسارك التقني</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d0f14;--surface:#13151f;--surface2:#1a1d2a;--surface3:#20243a;--border:rgba(255,255,255,0.08);--accent:#4fffb0;--accent2:#7b61ff;--accent3:#ff6b6b;--muted:#6b7080;--white:#f0f2ff;--font-d:'Sora',sans-serif;--font-b:'Cairo',sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-b);background:var(--ink);color:var(--white);overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 3rem;background:rgba(13,15,20,.75);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.logo{font-family:var(--font-d);font-weight:800;font-size:1.4rem;color:var(--accent);letter-spacing:-1px}.logo span{color:var(--white)}
+.nav-links{display:flex;align-items:center;gap:2rem}.nav-links a{color:rgba(240,242,255,.65);text-decoration:none;font-size:.9rem;transition:color .2s}.nav-links a:hover{color:var(--white)}
+.btn-nav{background:var(--accent);color:var(--ink);padding:.55rem 1.4rem;border-radius:100px;font-weight:700;font-size:.85rem;font-family:var(--font-b);border:none;cursor:pointer;transition:transform .15s,opacity .15s}.btn-nav:hover{transform:scale(1.04);opacity:.9}
+.btn-out{background:transparent;color:var(--white);padding:.5rem 1.2rem;font-size:.85rem;border-radius:100px;font-weight:600;font-family:var(--font-b);border:1px solid rgba(240,242,255,.2);cursor:pointer;transition:all .2s}.btn-out:hover{border-color:rgba(240,242,255,.5)}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 2rem 4rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 20% 40%,rgba(123,97,255,.18) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 80% 60%,rgba(79,255,176,.12) 0%,transparent 55%)}
+.grid-ov{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px}
+.hero-content{position:relative;z-index:1;max-width:780px}
+.badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(79,255,176,.1);border:1px solid rgba(79,255,176,.25);color:var(--accent);padding:.4rem 1rem;border-radius:100px;font-size:.8rem;font-weight:600;letter-spacing:.5px;margin-bottom:1.8rem;animation:fadeUp .6s ease both}
+.badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+h1{font-family:var(--font-d);font-size:clamp(2.8rem,6vw,4.8rem);font-weight:800;line-height:1.1;letter-spacing:-2px;animation:fadeUp .7s .1s ease both}
+h1 .hl{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{margin:1.5rem auto 2.5rem;font-size:1.1rem;color:rgba(240,242,255,.6);max-width:540px;line-height:1.8;animation:fadeUp .7s .2s ease both}
+.hero-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp .7s .3s ease both}
+.btn-primary{background:var(--accent);color:var(--ink);padding:.85rem 2.2rem;border-radius:100px;font-weight:700;font-size:1rem;font-family:var(--font-b);border:none;cursor:pointer;transition:transform .15s,box-shadow .2s;box-shadow:0 0 30px rgba(79,255,176,.25)}.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(79,255,176,.4)}
+.btn-outline{background:transparent;color:var(--white);padding:.85rem 2.2rem;border-radius:100px;font-weight:600;font-size:1rem;font-family:var(--font-b);border:1px solid rgba(240,242,255,.2);cursor:pointer;transition:border-color .2s,background .2s}.btn-outline:hover{border-color:rgba(240,242,255,.5);background:rgba(255,255,255,.05)}
+.hero-stats{display:flex;gap:3rem;justify-content:center;margin-top:4rem;animation:fadeUp .7s .45s ease both}
+.stat{text-align:center}.stat-num{font-family:var(--font-d);font-size:2.2rem;font-weight:800;line-height:1}.stat-num span{color:var(--accent)}.stat-label{font-size:.78rem;color:var(--muted);margin-top:.25rem;letter-spacing:.5px}
+
+/* SECTIONS (reuse from original) */
+section{padding:6rem 3rem}
+.inner{max-width:1100px;margin:0 auto}
+.section-tag{font-size:.75rem;font-weight:700;letter-spacing:2px;color:var(--accent2);text-transform:uppercase;margin-bottom:.8rem}
+.section-title{font-family:var(--font-d);font-size:clamp(2rem,4vw,2.8rem);font-weight:800;line-height:1.2;letter-spacing:-1px;margin-bottom:1rem}
+#about{background:var(--ink)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:3rem}
+.about-text p{color:rgba(240,242,255,.7);line-height:1.9;margin-bottom:1.2rem}
+.about-visual{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.about-card{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:1.5rem;transition:transform .2s,border-color .2s}.about-card:hover{transform:translateY(-4px);border-color:rgba(79,255,176,.2)}
+.card-icon{font-size:1.6rem;margin-bottom:.7rem}.card-title{font-weight:700;font-size:.95rem;margin-bottom:.4rem}.card-desc{font-size:.82rem;color:var(--muted);line-height:1.6}
+
+.problem-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.problem-card{background:linear-gradient(135deg,var(--surface2),var(--surface3));border:1px solid var(--border);border-radius:20px;padding:2rem;position:relative;overflow:hidden}
+.problem-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent3),var(--accent2))}
+.problem-num{font-family:var(--font-d);font-size:3.5rem;font-weight:800;color:rgba(255,107,107,.15);line-height:1;margin-bottom:.5rem}
+.problem-title{font-weight:700;font-size:1.05rem;margin-bottom:.6rem}
+.problem-desc{font-size:.88rem;color:rgba(240,242,255,.6);line-height:1.7}
+
+.tracks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin-top:3rem}
+.track-card{background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:2rem 1.5rem;text-align:center;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}.track-card:hover{transform:translateY(-6px);background:var(--surface3)}.track-card.active{border-color:var(--accent);background:rgba(79,255,176,.05)}
+.track-emoji{font-size:2.4rem;margin-bottom:.8rem;display:block}.track-name{font-weight:700;font-size:1rem;margin-bottom:.4rem}.track-count{font-size:.8rem;color:var(--muted)}.track-badge{display:inline-block;background:rgba(79,255,176,.1);color:var(--accent);border-radius:100px;font-size:.7rem;padding:.2rem .7rem;margin-top:.6rem;font-weight:600}
+
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.2rem;margin-top:3rem}
+.member-card{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:1.5rem 1rem;text-align:center;transition:transform .2s,border-color .2s}.member-card:hover{transform:translateY(-4px);border-color:rgba(123,97,255,.3)}
+.m-av{width:60px;height:60px;border-radius:50%;margin:0 auto .8rem;display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:700;font-size:1.1rem;background:linear-gradient(135deg,var(--accent2),var(--accent));color:var(--ink)}
+.m-name{font-weight:700;font-size:.88rem;line-height:1.3}.m-role{font-size:.75rem;color:var(--muted);margin-top:.3rem}
+.supervisors{display:flex;gap:2rem;justify-content:center;margin-top:3rem;flex-wrap:wrap}
+.sup-card{display:flex;align-items:center;gap:1rem;background:rgba(79,255,176,.05);border:1px solid rgba(79,255,176,.15);border-radius:16px;padding:1.2rem 1.8rem}
+.sup-av{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--accent),rgba(123,97,255,.6));display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--ink);font-size:1rem}
+.sup-name{font-weight:700;font-size:.95rem}.sup-title{font-size:.78rem;color:var(--accent)}
+
+footer{border-top:1px solid var(--border);padding:2.5rem 3rem;display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto}
+.footer-copy{font-size:.82rem;color:var(--muted)}
+
+/* AUTH MODAL */
+.overlay{position:fixed;inset:0;z-index:200;background:rgba(10,11,18,.85);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}.overlay.active{opacity:1;pointer-events:all}
+.modal{background:var(--surface2);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:2.5rem;width:420px;max-width:90vw;transform:translateY(20px) scale(.97);transition:transform .25s;position:relative}.overlay.active .modal{transform:translateY(0) scale(1)}
+.modal-close{position:absolute;top:1rem;left:1rem;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}.modal-close:hover{background:rgba(255,255,255,.1);color:var(--white)}
+.modal-logo{font-family:var(--font-d);font-weight:800;font-size:1.3rem;color:var(--accent);text-align:center;margin-bottom:.5rem}
+.modal-title{font-family:var(--font-d);font-weight:700;font-size:1.5rem;text-align:center;margin-bottom:.3rem}
+.modal-sub{text-align:center;font-size:.88rem;color:var(--muted);margin-bottom:1.8rem}
+.tabs{display:flex;background:rgba(255,255,255,.04);border-radius:100px;padding:4px;margin-bottom:1.8rem}
+.tab{flex:1;padding:.55rem;text-align:center;border-radius:100px;font-size:.88rem;font-weight:600;cursor:pointer;transition:background .2s,color .2s;color:var(--muted);border:none;background:transparent;font-family:var(--font-b)}.tab.active{background:var(--accent);color:var(--ink)}
+.form-group{margin-bottom:1.1rem}
+.form-label{font-size:.82rem;color:rgba(240,242,255,.7);margin-bottom:.4rem;display:block}
+.form-input{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:.75rem 1rem;color:var(--white);font-size:.92rem;font-family:var(--font-b);outline:none;transition:border-color .2s,background .2s}.form-input:focus{border-color:var(--accent);background:rgba(79,255,176,.04)}.form-input::placeholder{color:rgba(240,242,255,.3)}
+.role-select{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem;margin-bottom:1.1rem}
+.role-btn{padding:.65rem .5rem;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:var(--muted);font-size:.8rem;font-weight:600;font-family:var(--font-b);cursor:pointer;text-align:center;transition:all .2s}.role-btn:hover{border-color:rgba(79,255,176,.3);color:var(--white)}.role-btn.active{border-color:var(--accent);background:rgba(79,255,176,.1);color:var(--accent)}
+.role-icon{font-size:1.3rem;display:block;margin-bottom:.3rem}
+.btn-submit{width:100%;padding:.9rem;background:var(--accent);color:var(--ink);border:none;border-radius:14px;font-weight:700;font-size:1rem;font-family:var(--font-b);cursor:pointer;margin-top:.5rem;transition:transform .15s,opacity .15s;box-shadow:0 4px 24px rgba(79,255,176,.25)}.btn-submit:hover{transform:translateY(-1px);opacity:.9}.btn-submit:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.divider{display:flex;align-items:center;gap:.8rem;margin:1.2rem 0;color:var(--muted);font-size:.8rem}.divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.08)}
+.form-panel{display:none}.form-panel.active{display:block}
+.err-msg{font-size:.8rem;color:var(--accent3);margin-top:.5rem;text-align:center;min-height:1.2rem}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--ink)}::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:3px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Simu<span>Work</span></div>
+  <div class="nav-links">
+    <a href="#about">عن المنصة</a>
+    <a href="#tracks">المسارات</a>
+    <a href="#team">الفريق</a>
+  </div>
+  <div style="display:flex;gap:.8rem">
+    <button class="btn-out" onclick="openModal('login')">تسجيل الدخول</button>
+    <button class="btn-nav" onclick="openModal('register')">ابدأ الآن</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div><div class="grid-ov"></div>
+  <div class="hero-content">
+    <div class="badge">🚀 منصة التدريب الذكي للطلاب</div>
+    <h1>اكتشف <span class="hl">مسارك التقني</span><br>من خلال تجربة حقيقية</h1>
+    <p class="hero-sub">SimuWork تتيح لك تجربة مشاريع تقنية حقيقية قبل التخرج — اختر تخصصك بناءً على خبرة فعلية.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="openModal('register')">🎯 سجّل مجاناً</button>
+      <button class="btn-outline" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">اعرف أكثر ↓</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num" id="stat-tracks">6<span>+</span></div><div class="stat-label">مسارات تقنية</div></div>
+      <div class="stat"><div class="stat-num" id="stat-students">—</div><div class="stat-label">طالب مسجّل</div></div>
+      <div class="stat"><div class="stat-num" id="stat-projects">—</div><div class="stat-label">مشروع منجز</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about"><div class="inner">
+  <div class="section-tag">من نحن</div>
+  <div class="section-title">SimuWork — جسر بين الجامعة وسوق العمل</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>في SimuWork نساعد الطلاب على اكتشاف مسارهم المهني الصحيح في عالم التكنولوجيا. بدلاً من الاكتفاء بتعلم النظريات، نمنحك فرصة العمل على مشاريع حقيقية.</p>
+      <p>يمكنك تجربة مجالات مختلفة من خلال مهام عملية. هدفنا أن يختار كل طالب تخصصه بناءً على تجربة فعلية.</p>
+    </div>
+    <div class="about-visual">
+      <div class="about-card"><div class="card-icon">💡</div><div class="card-title">تجربة عملية</div><div class="card-desc">اعمل على مشاريع حقيقية من اليوم الأول</div></div>
+      <div class="about-card"><div class="card-icon">🗂️</div><div class="card-title">بورتفوليو احترافي</div><div class="card-desc">ابنِ سيرة ذاتية بمشاريع منجزة</div></div>
+      <div class="about-card"><div class="card-icon">👨‍🏫</div><div class="card-title">إشراف خبراء</div><div class="card-desc">مشرفون متخصصون يتابعون تقدمك</div></div>
+      <div class="about-card"><div class="card-icon">⏱️</div><div class="card-title">تتبع الساعات</div><div class="card-desc">قِس جهدك وتقدمك في كل مسار</div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- PROBLEM -->
+<section style="background:var(--surface);padding:6rem 3rem"><div class="inner">
+  <div class="section-tag">المشكلة</div>
+  <div class="section-title">لماذا يحتاج الطلاب SimuWork؟</div>
+  <div class="problem-cards">
+    <div class="problem-card"><div class="problem-num">01</div><div class="problem-title">الحيرة في اختيار التخصص</div><div class="problem-desc">كثير من الطلاب لا يعرفون أي مسار تقني يناسبهم قبل دخول سوق العمل.</div></div>
+    <div class="problem-card"><div class="problem-num">02</div><div class="problem-title">الفجوة بين الجامعة والعمل</div><div class="problem-desc">ما يُدرَّس في الجامعة بعيد عن متطلبات الوظائف الحقيقية في الشركات.</div></div>
+    <div class="problem-card"><div class="problem-num">03</div><div class="problem-title">غياب الخبرة العملية</div><div class="problem-desc">يتخرج الطلاب دون أي خبرة في مشاريع حقيقية تُضاف لسيرتهم الذاتية.</div></div>
+  </div>
+</div></section>
+
+<!-- TRACKS -->
+<section id="tracks" style="background:var(--surface);padding:6rem 3rem"><div class="inner">
+  <div class="section-tag">المسارات</div>
+  <div class="section-title">اختر مسارك التقني</div>
+  <div class="tracks-grid" id="tracks-grid">
+    <div class="track-card active"><span class="track-emoji">🌐</span><div class="track-name">تطوير الويب</div><div class="track-count" id="tc-web">جاري التحميل...</div></div>
+    <div class="track-card"><span class="track-emoji">🗄️</span><div class="track-name">قواعد البيانات</div><div class="track-count" id="tc-db">جاري التحميل...</div></div>
+    <div class="track-card"><span class="track-emoji">📱</span><div class="track-name">تطوير التطبيقات</div><div class="track-count" id="tc-mobile">—</div></div>
+    <div class="track-card"><span class="track-emoji">🤖</span><div class="track-name">الذكاء الاصطناعي</div><div class="track-count" id="tc-ai">—</div><div class="track-badge">جديد</div></div>
+    <div class="track-card"><span class="track-emoji">🔒</span><div class="track-name">الأمن السيبراني</div><div class="track-count" id="tc-security">—</div></div>
+    <div class="track-card"><span class="track-emoji">☁️</span><div class="track-name">الحوسبة السحابية</div><div class="track-count" id="tc-cloud">—</div></div>
+  </div>
+</div></section>
+
+<!-- TEAM -->
+<section id="team"><div class="inner">
+  <div class="section-tag">الفريق</div>
+  <div class="section-title">من بنى SimuWork؟</div>
+  <div style="margin-bottom:1rem;margin-top:2rem;font-size:.88rem;color:var(--muted)">أعضاء الفريق</div>
+  <div class="team-grid">
+    <div class="member-card"><div class="m-av">AS</div><div class="m-name">Ahmed Sobhi Elbadry</div><div class="m-role">مطور</div></div>
+    <div class="member-card"><div class="m-av">HE</div><div class="m-name">Hamza Essam Ahmed</div><div class="m-role">مطور</div></div>
+    <div class="member-card"><div class="m-av">YM</div><div class="m-name">Youssef Mostafa Salah</div><div class="m-role">مطور</div></div>
+    <div class="member-card"><div class="m-av">RR</div><div class="m-name">Riad Ramadan Riad</div><div class="m-role">مطور</div></div>
+    <div class="member-card"><div class="m-av">MG</div><div class="m-name">Mohammed Gharyani</div><div class="m-role">مطور</div></div>
+    <div class="member-card"><div class="m-av">ZA</div><div class="m-name">Ziad Ashraf Masoud</div><div class="m-role">مطور</div></div>
+    <div class="member-card"><div class="m-av">AE</div><div class="m-name">Ahmed Elbashry</div><div class="m-role">مطور</div></div>
+  </div>
+  <div style="margin-top:3rem;margin-bottom:1rem;font-size:.88rem;color:var(--muted)">المشرفون</div>
+  <div class="supervisors">
+    <div class="sup-card"><div class="sup-av">MD</div><div><div class="sup-name">Dr. Mahmoud Dirar</div><div class="sup-title">المشرف الأكاديمي</div></div></div>
+    <div class="sup-card"><div class="sup-av">BM</div><div><div class="sup-name">Eng. Basmala Magdy</div><div class="sup-title">المشرف التقني</div></div></div>
+  </div>
+</div></section>
+
+<footer><div class="logo">Simu<span>Work</span></div><div class="footer-copy">© 2025 SimuWork</div></footer>
+
+<!-- AUTH MODAL -->
+<div class="overlay" id="authOverlay" onclick="closeOnBg(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-logo">SimuWork</div>
+    <div class="modal-title" id="modalTitle">أهلاً بك</div>
+    <div class="modal-sub" id="modalSub">سجّل دخولك للمتابعة</div>
+    <div class="tabs">
+      <button class="tab active" id="tabLogin" onclick="switchTab('login')">تسجيل الدخول</button>
+      <button class="tab" id="tabRegister" onclick="switchTab('register')">إنشاء حساب</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="form-panel active" id="panelLogin">
+      <div class="form-group"><label class="form-label">البريد الإلكتروني</label><input id="loginEmail" type="email" class="form-input" placeholder="example@simuwork.com"></div>
+      <div class="form-group"><label class="form-label">كلمة المرور</label><input id="loginPw" type="password" class="form-input" placeholder="••••••••"></div>
+      <div class="err-msg" id="loginErr"></div>
+      <button class="btn-submit" id="loginBtn" onclick="doLogin()">دخول →</button>
+      <div class="divider">أو</div>
+      <p style="text-align:center;font-size:.82rem;color:var(--muted)">ليس لديك حساب؟ <a href="#" onclick="switchTab('register')" style="color:var(--accent);text-decoration:none">سجّل الآن</a></p>
+    </div>
+
+    <!-- REGISTER -->
+    <div class="form-panel" id="panelRegister">
+      <div class="form-group"><label class="form-label">اختر دورك</label>
+        <div class="role-select">
+          <button class="role-btn active" data-role="student" onclick="selectRole(this)"><span class="role-icon">🎓</span>طالب</button>
+          <button class="role-btn" data-role="supervisor" onclick="selectRole(this)"><span class="role-icon">👨‍💼</span>مشرف</button>
+          <button class="role-btn" data-role="admin" onclick="selectRole(this)"><span class="role-icon">⚙️</span>إدارة</button>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">الاسم الكامل</label><input id="regName" type="text" class="form-input" placeholder="اكتب اسمك الكامل"></div>
+      <div class="form-group"><label class="form-label">البريد الإلكتروني</label><input id="regEmail" type="email" class="form-input" placeholder="example@simuwork.com"></div>
+      <div class="form-group" id="trackGroup">
+        <label class="form-label">المسار التقني</label>
+        <select id="regTrack" class="form-input">
+          <option value="web">🌐 تطوير الويب</option>
+          <option value="db">🗄️ قواعد البيانات</option>
+          <option value="ai">🤖 الذكاء الاصطناعي</option>
+          <option value="mobile">📱 تطوير التطبيقات</option>
+          <option value="security">🔒 الأمن السيبراني</option>
+          <option value="cloud">☁️ الحوسبة السحابية</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">كلمة المرور</label><input id="regPw" type="password" class="form-input" placeholder="8 أحرف على الأقل"></div>
+      <div class="err-msg" id="regErr"></div>
+      <button class="btn-submit" id="regBtn" onclick="doRegister()">إنشاء الحساب →</button>
+    </div>
+  </div>
+</div>
+
+<script src="/api.js"></script>
+<script>
+async function initAuthRedirect() {
+  const token = getToken();
+  if (!token) return;
+
+  const res = await api('/auth/me');
+  if (res?.status === 'ok' && res.data?.role) {
+    const dest = { student:'/student.html', supervisor:'/supervisor.html', admin:'/admin.html' };
+    window.location.href = dest[res.data.role] || '/';
+  } else {
+    logout(false);
+  }
+}
+initAuthRedirect();
+
+// Load live stats
+async function loadStats() {
+  const res = await api('/stats/public');
+  if (!res?.data) return;
+  const d = res.data;
+  document.getElementById('stat-students').innerHTML = `${d.total_students}<span>+</span>`;
+  document.getElementById('stat-projects').innerHTML = `${d.completed_projects}<span>+</span>`;
+
+  // track counts
+  const trackMap = {};
+  (d.by_track || []).forEach(t => { trackMap[t.track] = t.count; });
+  ['web','db','mobile','ai','security','cloud'].forEach(k => {
+    const el = document.getElementById(`tc-${k}`);
+    if (el) el.textContent = trackMap[k] ? `${trackMap[k]} طالب` : '—';
+  });
+}
+loadStats();
+
+// Modal
+let currentRole = 'student';
+function openModal(tab) { document.getElementById('authOverlay').classList.add('active'); switchTab(tab || 'login'); }
+function closeModal()   { document.getElementById('authOverlay').classList.remove('active'); }
+function closeOnBg(e)   { if (e.target===document.getElementById('authOverlay')) closeModal(); }
+document.addEventListener('keydown', e => { if (e.key==='Escape') closeModal(); });
+
+function switchTab(tab) {
+  const isL = tab==='login';
+  document.getElementById('tabLogin').classList.toggle('active', isL);
+  document.getElementById('tabRegister').classList.toggle('active', !isL);
+  document.getElementById('panelLogin').classList.toggle('active', isL);
+  document.getElementById('panelRegister').classList.toggle('active', !isL);
+  document.getElementById('modalTitle').textContent = isL ? 'أهلاً بك مجدداً' : 'انضم إلى SimuWork';
+  document.getElementById('modalSub').textContent = isL ? 'سجّل دخولك للمتابعة' : 'ابدأ رحلتك التقنية اليوم';
+  document.getElementById('loginErr').textContent = '';
+  document.getElementById('regErr').textContent = '';
+}
+
+function selectRole(el) {
+  document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  currentRole = el.dataset.role;
+  document.getElementById('trackGroup').style.display = currentRole==='student' ? 'block' : 'none';
+}
+
+async function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pw    = document.getElementById('loginPw').value;
+  const errEl = document.getElementById('loginErr');
+  const btn   = document.getElementById('loginBtn');
+  errEl.textContent = '';
+  if (!email || !pw) { errEl.textContent = 'أدخل البريد وكلمة المرور'; return; }
+
+  setLoading(btn, true);
+  const res = await api('/auth/login', 'POST', { email, password: pw });
+  setLoading(btn, false, 'دخول →');
+
+  if (!res) return;
+  if (res.status !== 'ok') { errEl.textContent = res.message; return; }
+
+  saveAuth(res.data.token, res.data.user);
+  showToast(`أهلاً ${res.data.user.name} 👋`, 'success');
+  const dest = { student:'/student.html', supervisor:'/supervisor.html', admin:'/admin.html' };
+  setTimeout(() => { window.location.href = dest[res.data.user.role] || '/'; }, 800);
+}
+
+async function doRegister() {
+  const name  = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const pw    = document.getElementById('regPw').value;
+  const track = document.getElementById('regTrack').value;
+  const errEl = document.getElementById('regErr');
+  const btn   = document.getElementById('regBtn');
+  errEl.textContent = '';
+
+  if (!name || !email || !pw) { errEl.textContent = 'كل الحقول مطلوبة'; return; }
+  if (pw.length < 6) { errEl.textContent = 'كلمة المرور 6 أحرف على الأقل'; return; }
+
+  setLoading(btn, true);
+  const body = { name, email, password: pw, role: currentRole };
+  if (currentRole==='student') body.track = track;
+  const res = await api('/auth/register', 'POST', body);
+  setLoading(btn, false, 'إنشاء الحساب →');
+
+  if (!res) return;
+  if (res.status !== 'ok') { errEl.textContent = res.message; return; }
+
+  saveAuth(res.data.token, res.data.user);
+  showToast('مرحباً بك في SimuWork! 🎉', 'success');
+  const dest = { student:'/student.html', supervisor:'/supervisor.html', admin:'/admin.html' };
+  setTimeout(() => { window.location.href = dest[res.data.user.role] || '/'; }, 800);
+}
+
+document.querySelectorAll('.track-card').forEach(c => c.onclick = () => {
+  document.querySelectorAll('.track-card').forEach(x => x.classList.remove('active'));
+  c.classList.add('active');
+});
+</script>
+</body>
+</html>

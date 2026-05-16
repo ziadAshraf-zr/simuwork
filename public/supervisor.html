@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SimuWork — لوحة المشرف</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0e18;--surface:#111420;--surface2:#181c2e;--surface3:#1f243c;--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);--accent:#7b61ff;--ag:#4fffb0;--amber:#ffc96b;--red:#ff6b6b;--blue:#64a0ff;--muted:#636880;--white:#eef0ff;--sw:240px;--fd:'Sora',sans-serif;--fb:'Cairo',sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--fb);background:var(--ink);color:var(--white);display:flex;min-height:100vh}
+.sidebar{width:var(--sw);background:var(--surface);border-left:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;z-index:50;padding:1.5rem 0}
+.logo{font-family:var(--fd);font-weight:800;font-size:1.3rem;color:var(--accent);padding:0 1.4rem 1.5rem;border-bottom:1px solid var(--border);letter-spacing:-1px}.logo span{color:var(--white)}
+.sb-user{display:flex;align-items:center;gap:.8rem;padding:1.2rem 1.4rem;border-bottom:1px solid var(--border)}
+.sb-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#ff6bba);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;color:#fff;flex-shrink:0}
+.sb-name{font-size:.85rem;font-weight:700}.sb-role{font-size:.7rem;color:var(--accent);background:rgba(123,97,255,.12);border-radius:100px;padding:.15rem .6rem;display:inline-block;margin-top:.2rem}
+.nav-sec{padding:1.2rem 1rem .5rem;font-size:.68rem;font-weight:700;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:.8rem;padding:.65rem 1.4rem;margin:.1rem .6rem;border-radius:10px;cursor:pointer;font-size:.88rem;font-weight:600;color:var(--muted);text-decoration:none;transition:all .18s}.nav-item:hover{background:var(--surface2);color:var(--white)}.nav-item.active{background:rgba(123,97,255,.12);color:var(--accent);border:1px solid rgba(123,97,255,.2)}
+.nav-icon{font-size:1rem;width:20px;text-align:center}
+.nb{margin-right:auto;background:var(--red);color:#fff;font-size:.65rem;font-weight:700;border-radius:100px;padding:.1rem .45rem}
+.sb-bottom{margin-top:auto;padding:1rem 1.4rem;border-top:1px solid var(--border)}
+.logout-btn{display:flex;align-items:center;gap:.7rem;color:var(--muted);font-size:.85rem;font-weight:600;cursor:pointer;border:none;background:none;font-family:var(--fb);transition:color .2s;width:100%}.logout-btn:hover{color:var(--red)}
+.main{margin-right:var(--sw);flex:1;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 2.5rem;border-bottom:1px solid var(--border);background:rgba(11,14,24,.7);backdrop-filter:blur(12px);position:sticky;top:0;z-index:40}
+.page-title{font-family:var(--fd);font-weight:700;font-size:1.15rem}
+.btn-primary{background:var(--accent);color:#fff;padding:.55rem 1.3rem;border-radius:100px;font-weight:700;font-size:.85rem;font-family:var(--fb);border:none;cursor:pointer;transition:opacity .15s}.btn-primary:hover{opacity:.85}
+.content{padding:2rem 2.5rem;flex:1}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-bottom:2rem}
+.stat-card{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:1.4rem 1.6rem;position:relative;overflow:hidden;transition:transform .2s}.stat-card:hover{transform:translateY(-3px)}
+.stat-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;border-radius:2px 2px 0 0}
+.sc-p::after{background:var(--accent)}.sc-g::after{background:var(--ag)}.sc-a::after{background:var(--amber)}.sc-r::after{background:var(--red)}
+.stat-icon{font-size:1.4rem;margin-bottom:.7rem}.stat-val{font-family:var(--fd);font-size:2rem;font-weight:800;line-height:1;margin-bottom:.3rem}.stat-lbl{font-size:.78rem;color:var(--muted)}
+.tab-bar{display:flex;gap:.3rem;margin-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.tab-btn{padding:.6rem 1.2rem;font-size:.88rem;font-weight:600;border:none;background:none;color:var(--muted);cursor:pointer;font-family:var(--fb);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s}.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent)}.tab-btn:hover:not(.active){color:var(--white)}
+.tab-pane{display:none}.tab-pane.active{display:block}
+.two-col{display:grid;grid-template-columns:1fr 340px;gap:1.5rem}
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem}
+.sec-title{font-family:var(--fd);font-size:1rem;font-weight:700}
+/* Table */
+.table-wrap{background:var(--surface2);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.t-head{display:grid;grid-template-columns:2fr 1.2fr 1fr 1fr 1fr;gap:1rem;padding:.8rem 1.4rem;border-bottom:1px solid var(--border);font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.5px}
+.t-row{display:grid;grid-template-columns:2fr 1.2fr 1fr 1fr 1fr;gap:1rem;padding:.9rem 1.4rem;border-bottom:1px solid var(--border);align-items:center;transition:background .15s;cursor:pointer}.t-row:last-child{border-bottom:none}.t-row:hover{background:rgba(255,255,255,.02)}
+.u-info{display:flex;align-items:center;gap:.7rem}
+.u-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;background:linear-gradient(135deg,var(--ag),var(--accent));color:var(--ink)}
+.u-name{font-size:.85rem;font-weight:700}.u-sub{font-size:.7rem;color:var(--muted)}
+.track-pill{font-size:.72rem;font-weight:600;padding:.2rem .7rem;border-radius:100px;background:rgba(79,255,176,.1);color:var(--ag)}
+.prog-mini{height:5px;background:var(--surface3);border-radius:100px;overflow:hidden;width:80px}
+.pm-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--ag),var(--accent))}
+.act-btn{font-size:.72rem;padding:.25rem .8rem;border-radius:100px;border:1px solid var(--border2);background:transparent;color:var(--white);cursor:pointer;font-family:var(--fb);transition:all .2s}.act-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+/* Assign form */
+.assign-card{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:1.6rem 2rem}
+.form-group{margin-bottom:1rem}
+.form-label{font-size:.8rem;color:rgba(240,242,255,.65);margin-bottom:.4rem;display:block}
+.form-input{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:.65rem .9rem;color:var(--white);font-size:.85rem;font-family:var(--fb);outline:none;transition:border-color .2s}.form-input:focus{border-color:var(--accent)}.form-input::placeholder{color:var(--muted)}
+select.form-input option{background:var(--surface3)}
+.btn-assign{width:100%;padding:.8rem;background:var(--accent);color:#fff;border:none;border-radius:10px;font-weight:700;font-size:.9rem;font-family:var(--fb);cursor:pointer;margin-top:.5rem;transition:opacity .2s}.btn-assign:hover{opacity:.85}.btn-assign:disabled{opacity:.5;cursor:not-allowed}
+/* Review cards */
+.rev-card{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:1.2rem 1.4rem;margin-bottom:.9rem}
+.rev-head{display:flex;align-items:center;gap:.7rem;margin-bottom:.7rem}
+.rev-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--ag),var(--accent));display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--ink)}
+.rev-name{font-weight:700;font-size:.88rem;flex:1}.rev-proj{font-size:.72rem;color:var(--muted)}.rev-time{font-size:.7rem;color:var(--muted)}
+.rev-desc{font-size:.82rem;color:rgba(240,242,255,.65);line-height:1.6;margin-bottom:.8rem}
+.rev-actions{display:flex;gap:.6rem}
+.rev-btn{flex:1;padding:.55rem;border-radius:8px;font-size:.8rem;font-weight:700;font-family:var(--fb);cursor:pointer;border:none;transition:opacity .15s}.rev-btn:hover{opacity:.85}
+.rb-ok{background:rgba(79,255,176,.12);color:var(--ag)}.rb-rev{background:rgba(123,97,255,.12);color:var(--accent)}
+/* Progress */
+.prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.prog-card{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:1.2rem 1.4rem}
+.prog-card-top{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem}
+.pb-row{margin-bottom:.6rem}.pb-label{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-bottom:.3rem}
+.pb-bar{height:5px;background:var(--surface3);border-radius:100px;overflow:hidden}
+.pb-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--ag),var(--accent))}
+/* Feedback modal */
+.overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center}.overlay.show{display:flex}
+.modal{background:var(--surface2);border:1px solid var(--border2);border-radius:20px;padding:2rem;width:460px;max-width:90vw;position:relative}
+.star-btn{font-size:1.5rem;background:none;border:none;cursor:pointer;opacity:.35;transition:opacity .15s;color:var(--amber)}.star-btn.active{opacity:1}
+.empty{text-align:center;padding:3rem;color:var(--muted);font-size:.9rem}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.content>*{animation:fadeUp .4s ease both}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--ink)}::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:3px}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="logo">Simu<span>Work</span></div>
+  <div class="sb-user">
+    <div class="sb-av" id="sbAv">?</div>
+    <div><div class="sb-name" id="sbName">جاري...</div><div class="sb-role">👨‍💼 مشرف</div></div>
+  </div>
+  <div class="nav-sec">الرئيسية</div>
+  <a class="nav-item active" href="#" onclick="showTab('students')"><span class="nav-icon">📊</span> لوحة التحكم</a>
+  <a class="nav-item" href="#" onclick="showTab('students')"><span class="nav-icon">👥</span> طلابي</a>
+  <a class="nav-item" href="#" onclick="showTab('assign')"><span class="nav-icon">📋</span> تكليف المهام</a>
+  <div class="nav-sec">المتابعة</div>
+  <a class="nav-item" href="#" onclick="showTab('progress')"><span class="nav-icon">📈</span> تقدم الطلاب</a>
+  <a class="nav-item" href="#" onclick="showTab('reviews')"><span class="nav-icon">💬</span> المراجعات <span class="nb" id="revBadge" style="display:none"></span></a>
+  <div class="sb-bottom">
+    <button class="logout-btn" onclick="logout()"><span>🚪</span> تسجيل الخروج</button>
+  </div>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <div class="page-title">لوحة المشرف</div>
+    <button class="btn-primary" onclick="showTab('assign')">+ تكليف مهمة</button>
+  </div>
+  <div class="content">
+
+    <div class="stats-row">
+      <div class="stat-card sc-p"><div class="stat-icon">👥</div><div class="stat-val" id="statStudents">—</div><div class="stat-lbl">طلاب تحت إشرافي</div></div>
+      <div class="stat-card sc-g"><div class="stat-icon">🗂️</div><div class="stat-val" id="statProj">—</div><div class="stat-lbl">مشاريع نشطة</div></div>
+      <div class="stat-card sc-a"><div class="stat-icon">⏳</div><div class="stat-val" id="statPending">—</div><div class="stat-lbl">بانتظار مراجعتي</div></div>
+      <div class="stat-card sc-r"><div class="stat-icon">⭐</div><div class="stat-val" id="statRating">—</div><div class="stat-lbl">متوسط التقييمات</div></div>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="showTab('students')">طلابي</button>
+      <button class="tab-btn" onclick="showTab('assign')">تكليف مهمة</button>
+      <button class="tab-btn" onclick="showTab('progress')">متابعة التقدم</button>
+      <button class="tab-btn" onclick="showTab('reviews')">طلبات المراجعة</button>
+    </div>
+
+    <!-- STUDENTS -->
+    <div class="tab-pane active" id="pane-students">
+      <div class="sec-head"><div class="sec-title">قائمة طلابي</div></div>
+      <div class="table-wrap">
+        <div class="t-head"><div>الطالب</div><div>المسار</div><div>الساعات</div><div>التقدم</div><div>إجراء</div></div>
+        <div id="studentTable"><div style="padding:2rem;text-align:center;color:var(--muted)">⏳ جاري التحميل...</div></div>
+      </div>
+    </div>
+
+    <!-- ASSIGN -->
+    <div class="tab-pane" id="pane-assign">
+      <div class="two-col">
+        <div>
+          <div class="sec-head"><div class="sec-title">تكليف مهمة جديدة</div></div>
+          <div class="assign-card">
+            <div class="form-group"><label class="form-label">اختر الطالب</label>
+              <select id="taskStudent" class="form-input"><option value="">اختر...</option></select></div>
+            <div class="form-group"><label class="form-label">اختر المشروع</label>
+              <select id="taskProject" class="form-input"><option value="">اختر...</option></select></div>
+            <div class="form-group"><label class="form-label">اسم المهمة</label>
+              <input id="taskTitle" type="text" class="form-input" placeholder="مثال: تصميم صفحة تسجيل الدخول"></div>
+            <div class="form-group"><label class="form-label">تفاصيل المهمة</label>
+              <textarea id="taskDesc" class="form-input" rows="3" placeholder="اشرح المهمة بالتفصيل..."></textarea></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+              <div class="form-group"><label class="form-label">تاريخ الانتهاء</label>
+                <input id="taskDue" type="date" class="form-input"></div>
+              <div class="form-group"><label class="form-label">الأولوية</label>
+                <select id="taskPri" class="form-input"><option value="high">🔴 عاجل</option><option value="medium" selected>🟡 متوسط</option><option value="low">🟢 عادي</option></select></div>
+            </div>
+            <div class="form-group"><label class="form-label">الساعات المتوقعة</label>
+              <input id="taskHours" type="number" class="form-input" placeholder="عدد الساعات" min="1"></div>
+            <button class="btn-assign" id="assignBtn" onclick="doAssignTask()">تكليف المهمة ←</button>
+          </div>
+        </div>
+        <div>
+          <div class="sec-head"><div class="sec-title">المهام الأخيرة</div></div>
+          <div id="recentTasks"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="tab-pane" id="pane-progress">
+      <div class="sec-head"><div class="sec-title">تقدم الطلاب التفصيلي</div></div>
+      <div class="prog-grid" id="progressGrid"><div class="empty">⏳ جاري التحميل...</div></div>
+    </div>
+
+    <!-- REVIEWS -->
+    <div class="tab-pane" id="pane-reviews">
+      <div class="sec-head"><div class="sec-title">مشاريع بانتظار المراجعة</div></div>
+      <div id="reviewList"><div class="empty">⏳ جاري التحميل...</div></div>
+    </div>
+
+  </div>
+</main>
+
+<!-- FEEDBACK MODAL -->
+<div class="overlay" id="fbModal">
+  <div class="modal">
+    <button onclick="closeFb()" style="position:absolute;top:1rem;left:1rem;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted);cursor:pointer;font-size:.85rem;display:flex;align-items:center;justify-content:center">✕</button>
+    <div style="font-family:var(--fd);font-weight:700;font-size:1.1rem;margin-bottom:.3rem">إضافة تقييم</div>
+    <div id="fbStudentName" style="font-size:.85rem;color:var(--muted);margin-bottom:1.5rem"></div>
+    <input type="hidden" id="fbStudentId">
+    <div style="margin-bottom:1rem">
+      <div style="font-size:.8rem;color:rgba(240,242,255,.6);margin-bottom:.5rem">التقييم</div>
+      <div id="starRow" style="display:flex;gap:.3rem">
+        <button class="star-btn" onclick="setStars(1)">★</button><button class="star-btn" onclick="setStars(2)">★</button>
+        <button class="star-btn" onclick="setStars(3)">★</button><button class="star-btn" onclick="setStars(4)">★</button>
+        <button class="star-btn" onclick="setStars(5)">★</button>
+      </div>
+    </div>
+    <div style="margin-bottom:1rem"><label style="font-size:.8rem;color:rgba(240,242,255,.6);display:block;margin-bottom:.4rem">التعليق</label>
+      <textarea id="fbComment" class="form-input" rows="4" placeholder="أكتب تقييمك..."></textarea></div>
+    <button onclick="submitFb()" id="fbSubmitBtn" style="width:100%;padding:.8rem;background:var(--accent);color:#fff;border:none;border-radius:10px;font-weight:700;font-size:.9rem;font-family:var(--fb);cursor:pointer">إرسال التقييم ✓</button>
+  </div>
+</div>
+
+<script src="/api.js"></script>
+<script>
+const user = requireAuth(['supervisor']);
+if (!user) throw new Error('not auth');
+document.getElementById('sbAv').textContent   = user.avatar_initials || user.name[0];
+document.getElementById('sbName').textContent = user.name;
+
+let allStudents = [], allProjects = [], curRating = 0;
+
+const tabIds = ['students','assign','progress','reviews'];
+function showTab(id) {
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  document.getElementById('pane-'+id)?.classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active', tabIds[i]===id));
+  if (id==='progress') renderProgress();
+  if (id==='reviews')  loadReviews();
+}
+
+// ── Stats ──────────────────────────────────────────
+async function loadStats() {
+  const r = await api('/stats/supervisor');
+  if (!r?.data) return;
+  document.getElementById('statStudents').textContent = r.data.total_students ?? '—';
+  document.getElementById('statProj').textContent     = r.data.active_projects ?? '—';
+  document.getElementById('statPending').textContent  = r.data.pending_reviews ?? '—';
+  // avg rating from feedback
+  const fb = await api('/feedback');
+  if (fb?.data?.length) {
+    const avg = (fb.data.reduce((a,b)=>a+b.rating,0)/fb.data.length).toFixed(1);
+    document.getElementById('statRating').textContent = avg;
+  }
+}
+
+// ── Students table ──────────────────────────────────
+async function loadStudents() {
+  const r = await api('/users?role=student');
+  allStudents = r?.data || [];
+
+  // load hours for each student
+  const hoursRes = await api('/hours');
+  const hoursMap = {};
+  (hoursRes?.data || []).forEach(h => {
+    hoursMap[h.student_id] = (hoursMap[h.student_id]||0) + h.hours;
+  });
+
+  const sel = document.getElementById('taskStudent');
+  allStudents.forEach(s => {
+    const o = document.createElement('option'); o.value=s.id; o.textContent=s.name; sel.appendChild(o);
+  });
+
+  const el = document.getElementById('studentTable');
+  if (!allStudents.length) { el.innerHTML='<div class="empty">لا يوجد طلاب</div>'; return; }
+
+  el.innerHTML = allStudents.map(s=>`
+    <div class="t-row">
+      <div class="u-info">
+        <div class="u-av">${s.avatar_initials||s.name[0]}</div>
+        <div><div class="u-name">${s.name}</div><div class="u-sub">${s.email}</div></div>
+      </div>
+      <div><span class="track-pill">${trackLabel(s.track)}</span></div>
+      <div style="font-family:var(--fd);font-weight:700;font-size:.9rem">${hoursMap[s.id]||0} <span style="font-size:.7rem;font-weight:400;color:var(--muted)">س</span></div>
+      <div><div class="prog-mini"><div class="pm-fill" style="width:50%"></div></div></div>
+      <div><button class="act-btn" onclick="openFb(${s.id},'${s.name}','${s.avatar_initials||s.name[0]}')">تقييم</button></div>
+    </div>`).join('');
+}
+
+// ── Projects for assign ────────────────────────────
+async function loadProjects() {
+  const r = await api('/projects');
+  allProjects = r?.data || [];
+  const sel = document.getElementById('taskProject');
+  allProjects.forEach(p => {
+    const o = document.createElement('option'); o.value=p.id; o.textContent=p.title; sel.appendChild(o);
+  });
+}
+
+// ── Assign task ────────────────────────────────────
+async function doAssignTask() {
+  const sid  = document.getElementById('taskStudent').value;
+  const pid  = document.getElementById('taskProject').value;
+  const title= document.getElementById('taskTitle').value.trim();
+  const desc = document.getElementById('taskDesc').value.trim();
+  const due  = document.getElementById('taskDue').value;
+  const pri  = document.getElementById('taskPri').value;
+  const hrs  = document.getElementById('taskHours').value;
+  const btn  = document.getElementById('assignBtn');
+
+  if (!sid || !pid || !title) { showToast('الطالب والمشروع والعنوان مطلوبة', 'warning'); return; }
+  setLoading(btn, true);
+  const r = await api('/tasks','POST',{ assigned_to:parseInt(sid), project_id:parseInt(pid), title, description:desc, due_date:due, priority:pri, estimated_hours:parseInt(hrs)||0 });
+  setLoading(btn, false, 'تكليف المهمة ←');
+  if (r?.status==='ok') {
+    showToast('تم تكليف المهمة ✅','success');
+    document.getElementById('taskTitle').value='';
+    document.getElementById('taskDesc').value='';
+    loadRecentTasks();
+  } else showToast(r?.message||'حدث خطأ','error');
+}
+
+async function loadRecentTasks() {
+  const r = await api('/tasks');
+  const tasks = (r?.data||[]).slice(0,5);
+  const el = document.getElementById('recentTasks');
+  el.innerHTML = tasks.map(t=>`
+    <div style="background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:1rem 1.2rem;margin-bottom:.8rem">
+      <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem">
+        <div class="u-av" style="width:26px;height:26px;font-size:.65rem">${t.assignee_name?.split(' ').map(x=>x[0]).join('')||'?'}</div>
+        <div style="font-size:.82rem;font-weight:700;flex:1">${t.assignee_name||'—'}</div>
+        <span style="font-size:.7rem;font-weight:700;padding:.2rem .6rem;border-radius:100px;background:rgba(79,255,176,.1);color:var(--ag)">${fmtStatus(t.status)}</span>
+      </div>
+      <div style="font-weight:700;font-size:.88rem">${t.title}</div>
+      <div style="font-size:.75rem;color:var(--muted);margin-top:.3rem">📅 ${fmtDate(t.due_date)} · ${t.project_title||''}</div>
+    </div>`).join('') || '<div class="empty" style="padding:1.5rem">لا توجد مهام بعد</div>';
+}
+
+// ── Progress ───────────────────────────────────────
+async function renderProgress() {
+  const el = document.getElementById('progressGrid');
+  if (!allStudents.length) { el.innerHTML='<div class="empty">لا يوجد طلاب</div>'; return; }
+  el.innerHTML = allStudents.map(s=>`
+    <div class="prog-card">
+      <div class="prog-card-top">
+        <div class="u-av">${s.avatar_initials||s.name[0]}</div>
+        <div><div style="font-weight:700;font-size:.88rem">${s.name}</div><div style="font-size:.72rem;color:var(--muted)">${trackLabel(s.track)}</div></div>
+      </div>
+      <div>
+        <div class="pb-row"><div class="pb-label"><span>المهام المكتملة</span><span>—</span></div><div class="pb-bar"><div class="pb-fill" style="width:60%"></div></div></div>
+        <div class="pb-row"><div class="pb-label"><span>ساعات العمل</span><span>—</span></div><div class="pb-bar"><div class="pb-fill" style="width:45%;background:var(--blue)"></div></div></div>
+      </div>
+    </div>`).join('');
+}
+
+// ── Reviews ────────────────────────────────────────
+async function loadReviews() {
+  const r = await api('/projects');
+  const pending = (r?.data||[]).filter(p=>p.status==='pending_review');
+  const badge = document.getElementById('revBadge');
+  if (pending.length) { badge.textContent=pending.length; badge.style.display='inline-block'; }
+  const el = document.getElementById('reviewList');
+  if (!pending.length) { el.innerHTML='<div class="empty">لا توجد مراجعات معلقة 🎉</div>'; return; }
+  el.innerHTML = pending.map(p=>`
+    <div class="rev-card">
+      <div class="rev-head">
+        <div class="rev-av">P</div>
+        <div><div class="rev-name">${p.title}</div><div class="rev-proj">${trackLabel(p.track)}</div></div>
+        <div class="rev-time">معلق</div>
+      </div>
+      <div class="rev-desc">${p.description||''}</div>
+      <div class="rev-actions">
+        <button class="rev-btn rb-ok" onclick="approveProject(${p.id},this)">✓ قبول</button>
+        <button class="rev-btn rb-rev" onclick="rejectProject(${p.id},this)">↩ طلب تعديل</button>
+      </div>
+    </div>`).join('');
+}
+
+async function approveProject(pid, btn) {
+  btn.textContent='⏳'; btn.disabled=true;
+  await api(`/projects/${pid}`,'PUT',{status:'completed'});
+  showToast('تم قبول التسليم ✅','success');
+  loadReviews(); loadStats();
+}
+async function rejectProject(pid, btn) {
+  btn.textContent='⏳'; btn.disabled=true;
+  await api(`/projects/${pid}`,'PUT',{status:'active'});
+  showToast('تم إرجاع المشروع للتعديل','info');
+  loadReviews();
+}
+
+// ── Feedback modal ─────────────────────────────────
+function openFb(id, name, initials) {
+  document.getElementById('fbStudentId').value = id;
+  document.getElementById('fbStudentName').textContent = `📝 تقييم: ${name}`;
+  document.getElementById('fbComment').value='';
+  curRating=0; setStars(0);
+  document.getElementById('fbModal').classList.add('show');
+}
+function closeFb() { document.getElementById('fbModal').classList.remove('show'); }
+function setStars(n) {
+  curRating=n;
+  document.querySelectorAll('.star-btn').forEach((s,i)=>s.classList.toggle('active',i<n));
+}
+async function submitFb() {
+  const sid     = document.getElementById('fbStudentId').value;
+  const comment = document.getElementById('fbComment').value.trim();
+  const btn     = document.getElementById('fbSubmitBtn');
+  if (!curRating) { showToast('اختر عدد النجوم','warning'); return; }
+  setLoading(btn, true);
+  const r = await api('/feedback','POST',{ student_id:parseInt(sid), rating:curRating, comment });
+  setLoading(btn, false, 'إرسال التقييم ✓');
+  if (r?.status==='ok') { showToast('تم إرسال التقييم ⭐','success'); closeFb(); loadStats(); }
+  else showToast(r?.message||'حدث خطأ','error');
+}
+document.getElementById('fbModal').addEventListener('click', e=>{ if(e.target===document.getElementById('fbModal')) closeFb(); });
+
+// ── Init ──────────────────────────────────────────
+loadStats();
+loadStudents();
+loadProjects();
+loadRecentTasks();
+</script>
+</body>
+</html>
